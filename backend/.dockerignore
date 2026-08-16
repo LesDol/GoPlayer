@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+.env
+.git/
+.gitignore
+media/
+staticfiles/
+*.log
+local_start.bat
+local_start.ps1
+package-lock.json

@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GoPlayer{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/goplayer.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">
+        <span class="logo-icon">♪</span>
+        GoPlayer
+      </a>
+      <nav class="header-nav">
+        <a href="/" {% if request.path == '/' %}class="active"{% endif %}>Главная</a>
+        <a href="/api/" {% if request.path == '/api/' %}class="active"{% endif %}>API</a>
+        <a href="/api/docs/" {% if '/api/docs' in request.path %}class="active"{% endif %}>Документация</a>
+        <a href="/admin/">Админка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    GoPlayer &mdash; каталог музыкальных альбомов
+  </footer>
+</body>
+</html>

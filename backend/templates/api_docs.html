@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}GoPlayer — API{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-badge">REST API</div>
+  <h1>Документация API</h1>
+  <p class="subtitle">Базовый URL: <code>/api/</code> &mdash; все ответы в формате JSON, пагинация по 50 записей.</p>
+</section>
+
+<div class="page-actions">
+  <a class="btn primary" href="/api/">Интерактивный обзор</a>
+  <a class="btn secondary" href="/">На главную</a>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Метод</th>
+        <th>Эндпоинт</th>
+        <th>Описание</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="methods"><span class="method get">GET</span></div></td>
+        <td><code>/api/home/</code></td>
+        <td>Данные для главной страницы</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method get">GET</span><span class="method post">POST</span></div></td>
+        <td><code>/api/artists/</code></td>
+        <td>Список / создание исполнителей</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method get">GET</span><span class="method put">PUT</span><span class="method patch">PATCH</span><span class="method delete">DEL</span></div></td>
+        <td><code>/api/artists/{id}/</code></td>
+        <td>Детали исполнителя</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method get">GET</span><span class="method post">POST</span></div></td>
+        <td><code>/api/albums/</code></td>
+        <td>Список / создание альбомов</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method get">GET</span><span class="method put">PUT</span><span class="method patch">PATCH</span><span class="method delete">DEL</span></div></td>
+        <td><code>/api/albums/{id}/</code></td>
+        <td>Детали альбома</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method post">POST</span></div></td>
+        <td><code>/api/albums/{id}/add_track/</code></td>
+        <td>Добавить песню в альбом</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method post">POST</span></div></td>
+        <td><code>/api/albums/{id}/remove_track/</code></td>
+        <td>Удалить трек из альбома</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method get">GET</span><span class="method post">POST</span></div></td>
+        <td><code>/api/songs/</code></td>
+        <td>Список / создание песен</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method get">GET</span><span class="method put">PUT</span><span class="method patch">PATCH</span><span class="method delete">DEL</span></div></td>
+        <td><code>/api/songs/{id}/</code></td>
+        <td>Детали песни</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method post">POST</span></div></td>
+        <td><code>/api/songs/upload/</code></td>
+        <td>Загрузка аудиофайла (multipart)</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method post">POST</span></div></td>
+        <td><code>/api/songs/{id}/add_to_album/</code></td>
+        <td>Привязать песню к альбому</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method get">GET</span></div></td>
+        <td><code>/api/songs/{id}/albums/</code></td>
+        <td>Альбомы, в которых есть песня</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method get">GET</span><span class="method post">POST</span></div></td>
+        <td><code>/api/genres/</code></td>
+        <td>Жанры</td>
+      </tr>
+      <tr>
+        <td><div class="methods"><span class="method get">GET</span><span class="method post">POST</span></div></td>
+        <td><code>/api/catalogs/</code></td>
+        <td>Каталоги (подборки альбомов)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="note">
+  <strong>Фильтрация:</strong> <code>?search=</code>, <code>?artist=</code>, <code>?genre=</code>, <code>?year=</code>.
+  Откройте любой эндпоинт в браузере &mdash; DRF покажет интерактивную форму для тестирования.
+</div>
+{% endblock %}

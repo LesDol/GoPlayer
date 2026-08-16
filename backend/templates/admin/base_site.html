@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | GoPlayer{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'css/goplayer.css' %}">
+{% endblock %}
+
+{% block bodyclass %}{{ block.super }} gp-admin{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">GoPlayer</a></h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

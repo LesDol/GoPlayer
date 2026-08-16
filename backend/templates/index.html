@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}GoPlayer — Backend{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-badge">Backend</div>
+  <h1>Панель управления</h1>
+  <p class="subtitle">Каталог исполнителей, альбомов и треков. REST API для фронтенда и админка для ручного управления данными.</p>
+</section>
+
+<div class="grid">
+  <article class="card">
+    <div class="card-icon admin">⚙️</div>
+    <h2>Админка</h2>
+    <p>Добавляйте исполнителей, альбомы и песни, управляйте трек-листами и каталогами в удобном интерфейсе.</p>
+    <div class="card-footer">
+      <a class="btn primary" href="/admin/">Открыть админку</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-icon api">🔗</div>
+    <h2>REST API</h2>
+    <p>JSON-эндпоинты с интерактивным просмотром в браузере. Можно тестировать запросы прямо из интерфейса DRF.</p>
+    <div class="card-footer">
+      <a class="btn primary" href="/api/">Обзор API</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-icon docs">📋</div>
+    <h2>Документация</h2>
+    <p>Полный справочник эндпоинтов с HTTP-методами, параметрами фильтрации и описанием каждого маршрута.</p>
+    <div class="card-footer">
+      <a class="btn secondary" href="/api/docs/">Справочник</a>
+    </div>
+  </article>
+</div>
+
+<div class="note">
+  <strong>Демо-доступ в админку:</strong> логин <code>admin</code>, пароль <code>admin</code>.
+  Настраивается через переменные <code>DJANGO_ADMIN_USER</code> и <code>DJANGO_ADMIN_PASSWORD</code>.
+</div>
+{% endblock %}
