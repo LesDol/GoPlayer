@@ -12,6 +12,15 @@ node_modules/
 dist/
 .DS_Store
 
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Media / uploads
+backend/media/
+backend/staticfiles/
+
 # IDE
 .idea/
 .vscode/
